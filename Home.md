@@ -12,7 +12,11 @@ If there is anything lacking about Embark to make it usable and fast enough whil
 
 ###Contents
 
-- SQL Equivalents : Example of how queries in sql could translate to embark
-- Server : Info about WCF permissions and why OWIN/Katana isn't used
-- DocumentWrapper : How items are returned, and embark doesn't force convertions on your entities
-- Collections : Storage details about the POCO, DTO or primitive values you store
+- SQL Equivalents 
+  - Example of how queries in sql could translate to embark
+- Server 
+  - Info about WCF permissions and why OWIN/Katana isn't used
+- DocumentWrapper 
+  - How items are returned, and embark doesn't force convertions on your entities
+- Collections 
+  - Storage details about the POCO, DTO or primitive values you store
