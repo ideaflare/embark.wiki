@@ -15,6 +15,15 @@ public class Rocket
    public string Name {get; set;}
    public double Speed {get; set;}
    public bool CanLand {get; set;}
+   
+   // methods are ignored
+   void GetDisplayText()
+   {
+      return "Rocket " + Name + " can" + CanLand ? "" : " not" + " land."
+   }
+   Color color; // non-property members are ignored ?
+   static int rocketsFired; // static members ignored ?
+   public Task<double[]> DepleteFuelCells; // non-primitive type, ignored ?
 }
 ```
 
