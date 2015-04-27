@@ -20,6 +20,12 @@ public class Rocket
 
 Data persistency shouldn't get in the way when doing code-first prototyping, a good architecture allows you to defer major descisions. Saving data should be tool, not a constraint or dependency.
 
-So, with Embark, you don't have to follow any conventions! You can even save primitive types like "Flash" or 15.11 on their own. You can even save Cats and load them as Ducks. This flexibility does come at a cost, the pros & cons are ..
+So, with Embark, you don't have to follow any conventions! You can even save primitive types like "Flash" or 15.11 on their own. You can even save Cats and load them as Ducks. 
+
+This flexibility does come at a cost:
+
+// TODO write about implicit conversion & indexing performance
+
+If there isn't an ID, how does one know which document to update/delete ? // Link methods/etc.
 
 // TODO write this wiki page.. contributions welcome!
