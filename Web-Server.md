@@ -13,4 +13,4 @@ For more detail, see [this StackOverflow answer](http://stackoverflow.com/questi
 ## OWIN/Katana
 
 Embark opts for WCF HTTP server hosting as opposed to OWIN/Katana to avoid external dependencies.
-The trade-off is simply so that Embark can be a single .dll < 50kb and have a very small and understandable code base.
+The trade-off is simply so that Embark can be a <50kb .dll with a very small and understandable code base.
