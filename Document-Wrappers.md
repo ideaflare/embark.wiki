@@ -38,5 +38,8 @@ wrapper.Content.Arms = 6;
 bool updated = wrapper.Update();
 bool deleted = wrapper.Delete();
 ```
+
+The DocumentWrapper also has a TimeStamp property, which is roughly the creation time of the document.
+DocumentWrapper.ToString() returns DocumentWrapper.Content.ToString()
+
 // TODO extend this wiki page.. contributions welcome!
-// Link methods/etc.
