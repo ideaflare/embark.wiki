@@ -16,38 +16,27 @@ The GetAll(..), GetWhere(..) & GetBetween(..) methods return DocumentWrappers, w
         //     Int64 ID Unique to the document
         public long ID { get; }
         
-        // Summary:
-        //     The creation time of the document Timestamp depends on the resolution time
-        //     of the machine the document is created on.  Usually accurate to within 15
-        //     milliseconds of actual created date.
-        //
-        // Remarks:
-        //     Timestamp depends on the resolution time of the machine the document is created
-        //     on.  Usually accurate to within 15 milliseconds of actual created date.
-        public DateTime Timestamp { get; }
-        
-        // Summary:
-        //     Deserialized Object contained in the wrapper
-        //     Synonym for Embark.Interaction.DocumentWrapper<T>.Content
-        public T Value { get; set; }
-
-        // Summary:
-        //     Delete the document from the database
-        public void Delete();
-        
-        // Summary:
-        //     ToString() of the object within the wrapper
-        //
-        // Returns:
-        //     DocumentWrapper.Value.ToString()
-        public override string ToString();
-        
-        // Summary:
-        //     Commit document value to the database
-        public bool Update();
+        ...        
     }
 ```
 
+If you don't want the Embark assigned ID - you either maintain your own kind of ID in the class, or the ID doesn't matter for a query, the Unwrap() method in Embark.Interaction namespace returns a collection of objects:
 
+```csharp
+var anonymousTable = new { Legs = 2 };
+var query = new { Age = 100, OnTable = anonymousTable };
+
+IEnumerable<Sheep> matchQueryAnonymous = io.GetWhere(query).Unwrap();
+
+IEnumerable<Sheep> matchQueryInline = io.GetWhere(new { Age = 100, OnTable = new { Legs = 2 } }).Unwrap();
+```
+
+You can also update & delete via a Wrapper, that return false if the document doesn't exist anymore.
+```csharp        
+DocumentWrapper<Robot> wrapper = io.GetWrapper(id);
+wrapper.Content.Arms = 6;
+bool updated = wrapper.Update();
+bool deleted = wrapper.Delete();
+```
 // TODO extend this wiki page.. contributions welcome!
 // Link methods/etc.
