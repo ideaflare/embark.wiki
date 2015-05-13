@@ -1,6 +1,6 @@
 If there isn't an ID, how does one know which document to update/delete ? 
 
-The GetAll(..), GetWhere(..) & GetBetween(..) methods return DocumentWrappers, with an ID property that is the ID of the Document, and the object saved in the Document is found in the Content property.
+The GetAll(..), GetWhere(..) & GetBetween(..) methods return DocumentWrappers, with an Document ID and a Content property which is the object saved in the Document:
 
 ```csharp
 // Summary:
@@ -31,7 +31,7 @@ IEnumerable<Sheep> matchQueryAnonymous = io.GetWhere(query).Unwrap();
 IEnumerable<Sheep> matchQueryInline = io.GetWhere(new { Age = 100, OnTable = new { Legs = 2 } }).Unwrap();
 ```
 
-You can also update & delete via a Wrapper, that return false if the document doesn't exist anymore.
+You can also update & delete via a Wrapper, these methods return false if the document doesn't exist anymore.
 ```csharp        
 DocumentWrapper<Robot> wrapper = io.GetWrapper(id);
 wrapper.Content.Arms = 6;
@@ -39,7 +39,8 @@ bool updated = wrapper.Update();
 bool deleted = wrapper.Delete();
 ```
 
-The DocumentWrapper also has a TimeStamp property, which is roughly the creation time of the document.
-DocumentWrapper.ToString() returns DocumentWrapper.Content.ToString()
+DocumentWrapper.TimeStamp property is roughly the creation time of the document.
+
+DocumentWrapper.ToString() method returns the .ToString() method result of DocumentWrapper.Content
 
 // TODO extend this wiki page.. contributions welcome!
